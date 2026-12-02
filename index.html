@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2c">
+  <title>Relato — Relatórios de atendimento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <a class="skip-link" href="#form-title">Ir para o formulário</a>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Relato, início">
+        <span class="brand-mark" aria-hidden="true">r.</span>
+        <span>relato<span class="brand-period">.</span></span>
+      </a>
+      <div class="topbar-note"><span class="status-dot"></span> Seus dados ficam salvos neste dispositivo</div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">GESTÃO DE ATENDIMENTO <span></span> RELATÓRIO DIÁRIO</p>
+          <h1>Um dia de trabalho,<br><em>bem documentado.</em></h1>
+          <p class="intro-copy">Registre sua rotina com clareza e transforme os resultados do dia em um relatório profissional.</p>
+        </div>
+        <div class="intro-stamp" aria-hidden="true">
+          <span class="stamp-top">RELATÓRIO</span>
+          <span class="stamp-icon">✳</span>
+          <span class="stamp-bottom">COM INTENÇÃO</span>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <section class="form-panel" aria-labelledby="form-title">
+          <div class="section-heading">
+            <div class="section-icon" aria-hidden="true">✎</div>
+            <div>
+              <p class="eyebrow">PREENCHIMENTO</p>
+              <h2 id="form-title">Detalhes do dia</h2>
+            </div>
+            <span class="required-note"><span>*</span> obrigatório</span>
+          </div>
+          <div class="completion-summary">
+            <div class="completion-copy">
+              <span id="completion-count" aria-live="polite">0 de 10 itens obrigatórios preenchidos</span>
+              <small>Você pode salvar e continuar depois.</small>
+            </div>
+            <div class="completion-track" role="progressbar" aria-label="Itens obrigatórios preenchidos" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+              <span id="completion-fill"></span>
+            </div>
+          </div>
+
+          <form id="report-form">
+            <div class="field-grid identity-grid">
+              <label class="field">
+                <span>Nome do profissional <b>*</b></span>
+                <input name="professional" autocomplete="name" placeholder="Ex.: Helena Martins" required>
+              </label>
+              <label class="field">
+                <span>Data do relatório <b>*</b></span>
+                <input name="date" type="date" required>
+              </label>
+            </div>
+
+            <div class="form-divider"><span>01</span> INDICADORES DE ATENDIMENTO</div>
+            <p class="section-hint">Se não houve atividade em algum indicador, informe 0.</p>
+            <div class="field-grid metrics-grid">
+              <label class="field">
+                <span>Ligações realizadas <b>*</b></span>
+                <div class="number-wrap"><input name="calls" type="number" min="0" step="1" placeholder="0" required><span>ligações</span></div>
+              </label>
+              <label class="field">
+                <span>Clientes atendidos por mensagem <b>*</b></span>
+                <div class="number-wrap"><input name="messages" type="number" min="0" step="1" placeholder="0" required><span>clientes</span></div>
+              </label>
+              <label class="field">
+                <span>Novos interessados contatados <b>*</b></span>
+                <div class="number-wrap"><input name="leads" type="number" min="0" step="1" placeholder="0" required><span>contatos</span></div>
+              </label>
+              <label class="field">
+                <span>Agendamentos realizados <b>*</b></span>
+                <div class="number-wrap"><input name="appointments" type="number" min="0" step="1" placeholder="0" required><span>agendamentos</span></div>
+              </label>
+              <label class="field">
+                <span>Agendamentos confirmados <b>*</b></span>
+                <div class="number-wrap"><input name="confirmed" type="number" min="0" step="1" placeholder="0" required><span>confirmações</span></div>
+              </label>
+              <label class="field">
+                <span>Remarcações ou cancelamentos <b>*</b></span>
+                <div class="number-wrap"><input name="rescheduled" type="number" min="0" step="1" placeholder="0" required><span>ocorrências</span></div>
+              </label>
+              <label class="field">
+                <span>Clientes aguardando retorno <b>*</b></span>
+                <div class="number-wrap"><input name="followups" type="number" min="0" step="1" placeholder="0" required><span>clientes</span></div>
+              </label>
+            </div>
+
+            <div class="form-divider"><span>02</span> JORNADA DE TRABALHO <small>opcional</small></div>
+            <div class="field-grid schedule-grid">
+              <label class="field"><span>Entrada</span><input name="start" type="time"></label>
+              <label class="field"><span>Início do almoço</span><input name="lunchStart" type="time"></label>
+              <label class="field"><span>Retorno do almoço</span><input name="lunchEnd" type="time"></label>
+              <label class="field"><span>Fim do expediente</span><input name="end" type="time"></label>
+            </div>
+
+            <div class="form-divider"><span>03</span> REGISTRO DO DIA</div>
+            <label class="field text-field">
+              <span>Atividades executadas <b>*</b></span>
+              <textarea name="activities" rows="3" placeholder="Descreva as principais atividades e atendimentos do dia..." required></textarea>
+            </label>
+            <label class="field text-field">
+              <span>Pendências e observações <b>*</b></span>
+              <textarea name="notes" rows="3" placeholder="Registre pontos de atenção, pendências ou observações importantes..." required></textarea>
+            </label>
+            <label class="field text-field">
+              <span>Providências para o próximo atendimento <b>*</b></span>
+              <textarea name="nextSteps" rows="3" placeholder="O que precisa ser acompanhado ou realizado a seguir?" required></textarea>
+            </label>
+
+            <div class="form-actions">
+              <p id="save-status" aria-live="polite">O rascunho será salvo automaticamente</p>
+              <button class="button button-primary" type="submit"><span aria-hidden="true">↗</span> Gerar relatório PDF</button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="preview-column">
+          <div class="preview-label"><span class="preview-live"></span> PRÉVIA DO RELATÓRIO <span class="preview-label-note">ATUALIZADA AO VIVO</span></div>
+          <article class="report-preview" id="report-view" tabindex="-1" aria-label="Prévia do relatório">
+            <div class="report-accent"></div>
+            <div class="report-inner">
+              <div class="report-brand"><span class="report-brand-mark">r.</span><span>RELATO <small>GESTÃO DE ATENDIMENTO</small></span></div>
+              <div class="report-kicker">RELATÓRIO DIÁRIO <span id="preview-date">—</span></div>
+              <h2 id="preview-name">Seu nome aqui</h2>
+              <p class="report-subtitle">Resumo de atividades e resultados</p>
+              <div class="report-rule"></div>
+
+              <div class="report-section-title"><span>01</span> INDICADORES DO DIA</div>
+              <div class="report-metrics">
+                <div class="report-metric"><strong id="preview-calls">—</strong><span>Ligações realizadas</span></div>
+                <div class="report-metric"><strong id="preview-messages">—</strong><span>Clientes por mensagem</span></div>
+                <div class="report-metric"><strong id="preview-leads">—</strong><span>Novos interessados</span></div>
+                <div class="report-metric"><strong id="preview-appointments">—</strong><span>Agendamentos realizados</span></div>
+                <div class="report-metric"><strong id="preview-confirmed">—</strong><span>Agendamentos confirmados</span></div>
+                <div class="report-metric"><strong id="preview-rescheduled">—</strong><span>Remarcações / cancelamentos</span></div>
+                <div class="report-metric"><strong id="preview-followups">—</strong><span>Aguardando retorno</span></div>
+              </div>
+
+              <div class="report-section-title"><span>02</span> JORNADA DE TRABALHO</div>
+              <div class="report-schedule">
+                <div><span>Entrada</span><strong id="preview-start">—</strong></div>
+                <div><span>Início do almoço</span><strong id="preview-lunchStart">—</strong></div>
+                <div><span>Retorno</span><strong id="preview-lunchEnd">—</strong></div>
+                <div><span>Fim do expediente</span><strong id="preview-end">—</strong></div>
+              </div>
+
+              <div class="report-section-title"><span>03</span> REGISTRO DO DIA</div>
+              <div class="report-copy-block"><h3>Atividades executadas</h3><p id="preview-activities">Suas atividades aparecerão aqui.</p></div>
+              <div class="report-copy-block"><h3>Pendências e observações</h3><p id="preview-notes">Suas observações aparecerão aqui.</p></div>
+              <div class="report-copy-block"><h3>Próximo atendimento</h3><p id="preview-nextSteps">As próximas providências aparecerão aqui.</p></div>
+
+              <footer class="report-footer"><span>RELATO <i>·</i> REGISTRO PROFISSIONAL</span><span>CONFIDENCIAL <b>✳</b></span></footer>
+            </div>
+          </article>
+          <p class="preview-hint"><span aria-hidden="true">↳</span> A prévia será exportada em formato A4. Na janela de impressão, escolha “Salvar como PDF”.</p>
+        </aside>
+      </div>
+    </main>
+    <div class="mobile-actions" aria-label="Ações do relatório">
+      <div class="mobile-completion">
+        <span id="mobile-completion-count">0/10 itens obrigatórios</span>
+        <span class="mobile-completion-track"><span id="mobile-completion-fill"></span></span>
+      </div>
+      <div class="mobile-action-buttons">
+        <a class="button button-secondary" href="#report-view">Ver prévia</a>
+        <button class="button button-primary" id="mobile-submit" type="button">Gerar PDF <span aria-hidden="true">↗</span></button>
+      </div>
+    </div>
+    <footer class="app-footer"><span>RELATO<span class="brand-period">.</span></span><span>Feito para cuidar de cada detalhe.</span></footer>
+  </div>
+</body>
+</html>
